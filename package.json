@@ -1,0 +1,57 @@
+{
+  "name": "@solarpunk/brew-core",
+  "version": "0.1.0",
+  "description": "Pure TypeScript brewing calculators and brew-day/fermentation simulation. Covers gravity, IBU, color, water chemistry, mash, yeast, carbonation, dilution, packaging, BeerXML, mead, kombucha, caffeine, and pasteurization. Dependency-free — works in Node.js and browser bundlers.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "brewing",
+    "homebrew",
+    "beer",
+    "calculator",
+    "ibu",
+    "srm",
+    "bjcp",
+    "beerxml",
+    "water chemistry",
+    "fermentation",
+    "simulation",
+    "mead",
+    "kombucha"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jfr4nc0/brew-core.git"
+  },
+  "homepage": "https://www.solarpunkbrewing.com/brew/tools",
+  "bugs": {
+    "url": "https://github.com/jfr4nc0/brew-core/issues"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "tsx": "4.23.13",
+    "typescript": "5.9.3"
+  }
+}
