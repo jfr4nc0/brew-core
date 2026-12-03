@@ -11,7 +11,7 @@ from unittest.mock import AsyncMock, patch
 
 import cloud
 import coccion
-from jarvis import to_command
+from jarvis import Assistant, to_command
 
 BATCH = '11111111-2222-4333-8444-555555555555'
 
@@ -37,6 +37,12 @@ class FakeClient:
 
 
 class OutboxTests(unittest.TestCase):
+    def test_claude_uses_the_callers_profile_or_its_normal_default(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertNotIn('CLAUDE_CONFIG_DIR', Assistant('example recipe').env)
+        with patch.dict(os.environ, {'CLAUDE_CONFIG_DIR': '/tmp/custom-profile'}):
+            self.assertEqual(Assistant('example recipe').env['CLAUDE_CONFIG_DIR'], '/tmp/custom-profile')
+
     def test_only_confirmed_events_leave_the_machine_and_failed_records_survive(self):
         with tempfile.TemporaryDirectory() as root:
             client = FakeClient()

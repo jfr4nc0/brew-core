@@ -69,7 +69,8 @@ class Assistant:
         self.model = model
         self.history: deque[tuple[str, str]] = deque(maxlen=6)
         self.env = dict(os.environ)
-        self.env.setdefault("CLAUDE_CONFIG_DIR", str(Path.home() / ".claude-personal"))
+        # Respect the caller's profile or the CLI's normal default; do not force a
+        # SolarPunk developer's personal profile on other users of the public client.
         self.claude = shutil.which("claude") or str(Path.home() / ".local/bin/claude")
 
     def ask(self, question: str, state: str) -> str:

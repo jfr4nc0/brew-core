@@ -8,7 +8,7 @@ The public library prepares plans; this optional client runs the timer, voice as
 - [uv](https://docs.astral.sh/uv/) for the timer's optional dependencies (inline PEP 723 metadata).
 - Voice output: `ffplay` (FFmpeg) or `spd-say`. Neural speech uses the external edge-tts service; the muted mode makes no speech requests.
 - Microphone: Linux/PulseAudio `parec`, faster-whisper and WebRTC VAD. Recognition runs locally; Whisper may download its model on first use.
-- Spoken questions: authenticated `claude` CLI (default model alias `haiku`). Only recipe, current timer state and recent conversation are sent to it; tool use is disabled. `--sin-jarvis` disables questions; the timer works without Claude.
+- Spoken questions: authenticated `claude` CLI (default model alias `haiku`). It uses the normal Claude CLI profile, or the `CLAUDE_CONFIG_DIR` you explicitly set. Only recipe, current timer state and recent conversation are sent to it; tool use is disabled. `--sin-jarvis` disables questions; the timer works without Claude.
 - Discord is optional: your own bot token and owner ID. The assistant only sends messages to that configured owner's DM. No messages are sent by listing recipes or generating a plan.
 
 ## Install from the public main branch
