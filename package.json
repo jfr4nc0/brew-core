@@ -1,7 +1,7 @@
 {
   "name": "@solarpunk/brew-core",
-  "version": "0.1.0",
-  "description": "Pure TypeScript brewing calculators and brew-day/fermentation simulation. Covers gravity, IBU, color, water chemistry, mash, yeast, carbonation, dilution, packaging, BeerXML, mead, kombucha, caffeine, and pasteurization. Dependency-free — works in Node.js and browser bundlers.",
+  "version": "0.2.0",
+  "description": "Pure TypeScript brewing calculators and brew-day/fermentation simulation. Covers gravity, IBU, color, water chemistry, mash, yeast, carbonation, dilution, packaging, BeerXML, mead, kombucha, caffeine, and pasteurization. Dependency-free \u2014 works in Node.js and browser bundlers.",
   "license": "MIT",
   "type": "module",
   "exports": {
@@ -15,7 +15,10 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "assistant/*.py",
+    "assistant/README.md",
+    "bin/*.mjs"
   ],
   "sideEffects": false,
   "keywords": [
@@ -47,11 +50,20 @@
   "scripts": {
     "build": "tsc --project tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test test/*.test.ts"
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:assistant": "python3 -m unittest discover -s assistant -p \"test_*.py\"",
+    "prepublishOnly": "npm run typecheck && npm test && npm run test:assistant && npm run build",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
     "tsx": "4.23.13",
     "typescript": "5.9.3"
+  },
+  "bin": {
+    "brew-assistant": "bin/brew-assistant.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

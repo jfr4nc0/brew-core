@@ -25,3 +25,4 @@ export * from './caffeine.js';
 export * from './pasteurization.js';
 export * from './beerxml.js';
 export * from './system/index.js';
+export * from './assistant.js';

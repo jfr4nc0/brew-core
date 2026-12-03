@@ -32,5 +32,12 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test account assistant (no external services)
+        run: npm run test:assistant
+
       - name: Build
         run: npm run build

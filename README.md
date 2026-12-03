@@ -10,9 +10,13 @@ Covers: gravity/extract, IBU (Tinseth & Rager), color (SRM/EBC), volumes & water
 
 ## Install
 
+The package is prepared for npm publication. Until its first npm release is authenticated, install directly from the public repository:
+
 ```sh
-npm install @solarpunk/brew-core
+npm install github:jfr4nc0/brew-core#main
 ```
+
+After the initial npm publication: `npm install @solarpunk/brew-core`.
 
 Requires Node.js ≥ 20 or a modern bundler. The package ships ESM + `.d.ts` declarations.
 
@@ -127,3 +131,21 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 ## License
 
 MIT © SolarPunk Brewing contributors
+
+
+## Recipe-driven brewing assistant
+
+`buildBrewTimeline(recipe)` generates timed additions, gated steps and fermentation/dry-hop reminders from grain or extract recipes. `fermentationGuidance(batch, timeline)` separates plans from confirmed additions and measured gravity, with per-fermenter tracking. Explicit mead/kombucha preparation flows are also supported.
+
+The optional [account/voice assistant](./assistant/README.md) loads your SolarPunk recipes, runs the timer, answers questions with recipe context and can synchronize confirmed steps and readings. It can remind you through your own Discord bot while running. The TypeScript core remains dependency-free; the voice client has separate Python/system requirements.
+
+```sh
+npm run build
+node bin/brew-assistant.mjs timeline --file recipe.json --output timeline.json
+python3 assistant/solarpunk.py plan --recipe RECIPE_UUID
+python3 assistant/solarpunk.py start --batch BATCH_UUID --sync --sin-discord --sin-microfono
+```
+
+## Releasing
+
+The npm artifact includes compiled ESM/types, the CLI and the optional assistant, never personal recipes or credentials. `npm publish --access public` runs type checks, TypeScript tests, Python tests and a build first. Initial publication needs an npm login with access to the `@solarpunk` scope. After that, configure `jfr4nc0/brew-core` / `publish.yml` as a trusted publisher on npm and dispatch the **Publish npm** workflow from main. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
