@@ -75,6 +75,10 @@ export function buildBrewTimeline(recipe: AssistantRecipe): BrewTimeline {
       const first = recipe.hops.filter(h => h.use === 'firstwort');
       add('filtrado', 'Terminá el macerado, recirculá y separá el grano según tu equipo. Confirmá volumen y densidad prehervor.', `Registrar volumen y densidad reales.${first.map(h => ` First wort: ${h.amountG} g de ${label(h.name, 'lúpulo')}.`).join('')}`);
     }
+    if (!grains.length) {
+      const first = recipe.hops.filter(h => h.use === 'firstwort');
+      if (first.length) add('first-wort', 'Prepará la base de mosto antes del hervor y confirmá el volumen.', first.map(h => `First wort: agregar ${h.amountG} g de ${label(h.name, 'lúpulo')} antes de iniciar el reloj de hervor.`).join(' '));
+    }
     const steps: TimelineStep[] = [];
     for (const f of recipe.fermentables.filter(f => f.kind === 'sugar' || f.kind === 'extract')) {
       const at = number(f.additionBoilMinuteElapsed ?? 0, 0, boilMin, 'fermentable addition');

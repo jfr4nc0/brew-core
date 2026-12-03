@@ -56,7 +56,7 @@ python3 assistant/solarpunk.py start --batch BATCH_UUID --sync --sin-discord --s
 uv run --script assistant/coccion.py timeline.json --sin-discord --sin-microfono
 ```
 
-Create the batch in SolarPunk first and select it with `--batch`; it must belong to the authenticated account and reference a recipe. The plan is displayed for acceptance before the timer starts. Temperature-dependent stages still wait for `listo`. `--accept-plan` skips only the initial interactive review, not the stage confirmations.
+Use `watch` for a batch already fermenting. `start` rejects a finished brew day unless you explicitly resume an operation with `--desde PHASE_ID`. Create the batch in SolarPunk first and select it with `--batch`; it must belong to the authenticated account and reference a recipe. The plan is displayed for acceptance before the timer starts. Temperature-dependent stages still wait for `listo`. `--accept-plan` skips only the initial interactive review, not the stage confirmations.
 
 Commands, typed in the terminal or sent to the configured Discord bot:
 

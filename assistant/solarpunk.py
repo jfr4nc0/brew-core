@@ -17,9 +17,9 @@ def select(client, args):
     if args.batch:
         batch_id = identifier(args.batch)
         state = client.request(f"/api/v1/batches/{batch_id}/assistant")
-        return state["timeline"], batch_id
+        return state["timeline"], batch_id, state["guidance"]["status"]
     recipe_id = identifier(args.recipe)
-    return client.request(f"/api/v1/recipes/{recipe_id}/timeline"), None
+    return client.request(f"/api/v1/recipes/{recipe_id}/timeline"), None, None
 
 
 def main(argv=None):
@@ -90,7 +90,7 @@ def main(argv=None):
                     raise
                 print(str(exc), file=sys.stderr, flush=True)
             time.sleep(args.interval)
-    timeline, batch_id = select(client, args)
+    timeline, batch_id, batch_status = select(client, args)
     if args.command == "plan":
         rendered = json.dumps(timeline, ensure_ascii=False, indent=2)
         if args.output:
@@ -99,6 +99,8 @@ def main(argv=None):
         else:
             print(rendered)
         return
+    if batch_status not in (None, "planned", "brewing") and "--desde" not in timer_args:
+        parser.error("This batch is already past brew day. Use watch for fermentation, or --desde PHASE_ID to explicitly resume a specific operation.")
     print(timeline["title"])
     for warning in timeline.get("warnings", []):
         print("REVISAR:", warning)

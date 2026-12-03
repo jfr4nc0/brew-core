@@ -33,6 +33,8 @@ test('missing process values are visible proposals, extract skips mash, malforme
   assert.ok(proposed.warnings.some(w => w.includes('66 °C')));
   const extract = buildBrewTimeline({ batchL: 10, fermentables: [{ name: 'DME', amountKg: 1.5, kind: 'extract' }], hops: [] });
   assert.ok(!extract.phases.some(p => p.id.startsWith('macerado')));
+  const firstWort = buildBrewTimeline({ batchL: 10, fermentables: [{ name: 'DME', amountKg: 1.5, kind: 'extract' }], hops: [{ name: 'Saaz', amountG: 11, use: 'firstwort', timeMin: 60 }] });
+  assert.match(firstWort.phases.find(p => p.id === 'first-wort')!.start, /11 g.*Saaz/);
   assert.throws(() => buildBrewTimeline({ ...recipe, batchL: NaN }));
   assert.throws(() => buildBrewTimeline({ ...recipe, hops: [{ amountG: 2, timeMin: 90 }] }));
   assert.throws(() => buildBrewTimeline({ ...recipe, mashProfile: [{ tempC: 67, durationMin: -3 }] }));

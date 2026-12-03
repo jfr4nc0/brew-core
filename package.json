@@ -1,6 +1,6 @@
 {
   "name": "@solarpunk/brew-core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Pure TypeScript brewing calculators and brew-day/fermentation simulation. Covers gravity, IBU, color, water chemistry, mash, yeast, carbonation, dilution, packaging, BeerXML, mead, kombucha, caffeine, and pasteurization. Dependency-free \u2014 works in Node.js and browser bundlers.",
   "license": "MIT",
   "type": "module",
